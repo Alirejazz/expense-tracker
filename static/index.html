@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Expense Tracker | مدیریت مالی</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <script src="/static/script.js" defer></script>
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">E</div>
+
+                <div>
+                    <h2>Expense</h2>
+                    <span>مدیریت مالی</span>
+                </div>
+            </div>
+
+            <nav>
+                <a href="#summary" class="nav-item active">
+                    <span>▦</span>
+                    داشبورد
+                </a>
+
+                <a href="#add-transaction" class="nav-item">
+                    <span>＋</span>
+                    ثبت تراکنش
+                </a>
+
+                <a href="#transactions" class="nav-item">
+                    <span>▤</span>
+                    تاریخچه تراکنش‌ها
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <span class="status-dot"></span>
+                سیستم فعال است
+            </div>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Header -->
+            <header class="topbar">
+
+                <div>
+                    <h1>داشبورد مالی</h1>
+                    <p>وضعیت درآمد و هزینه‌های خود را بررسی کنید.</p>
+                </div>
+
+                <div class="topbar-badge">
+                    <span class="status-dot"></span>
+                    مدیریت مالی شخصی
+                </div>
+
+            </header>
+
+
+            <!-- Financial Summary -->
+            <section id="summary">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>خلاصه وضعیت مالی</h2>
+                        <p>گزارش کلی درآمد و هزینه‌های شما</p>
+                    </div>
+                </div>
+
+                <div class="summary-grid">
+
+                    <div class="summary-card balance-card">
+
+                        <div class="card-top">
+                            <span>موجودی کل</span>
+                            <div class="card-icon">◈</div>
+                        </div>
+
+                        <h3 id="balance">0 تومان</h3>
+
+                        <span class="card-description">
+                            موجودی حساب شما
+                        </span>
+
+                    </div>
+
+
+                    <div class="summary-card income-card">
+
+                        <div class="card-top">
+                            <span>مجموع درآمد</span>
+                            <div class="card-icon">↗</div>
+                        </div>
+
+                        <h3 id="total-income">0 تومان</h3>
+
+                        <span class="card-description">
+                            کل درآمدهای ثبت شده
+                        </span>
+
+                    </div>
+
+
+                    <div class="summary-card expense-card">
+
+                        <div class="card-top">
+                            <span>مجموع هزینه</span>
+                            <div class="card-icon">↘</div>
+                        </div>
+
+                        <h3 id="total-expense">0 تومان</h3>
+
+                        <span class="card-description">
+                            کل هزینه‌های ثبت شده
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Add Transaction -->
+            <section id="add-transaction" class="content-card">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>ثبت تراکنش جدید</h2>
+                        <p>اطلاعات درآمد یا هزینه خود را وارد کنید.</p>
+                    </div>
+                </div>
+
+                <form id="transaction-form">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+
+                            <label for="title">
+                                عنوان تراکنش
+                            </label>
+
+                            <input
+                                type="text"
+                                id="title"
+                                name="title"
+                                placeholder="مثلاً خرید مواد غذایی"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="amount">
+                                مبلغ (تومان)
+                            </label>
+
+                            <input
+                                type="number"
+                                id="amount"
+                                name="amount"
+                                placeholder="مبلغ را وارد کنید"
+                                min="1"
+                                required
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="type">
+                                نوع تراکنش
+                            </label>
+
+                            <select id="type" name="type" required>
+                                <option value="expense">هزینه</option>
+                                <option value="income">درآمد</option>
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                    <button type="submit" class="submit-button">
+                        <span>＋</span>
+                        ثبت تراکنش
+                    </button>
+
+                </form>
+
+            </section>
+
+
+            <!-- Transactions History -->
+            <section id="transactions" class="content-card">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>تاریخچه تراکنش‌ها</h2>
+                        <p>آخرین درآمدها و هزینه‌های ثبت شده</p>
+                    </div>
+                </div>
+
+                <div id="transaction-list" class="transaction-list">
+
+                    <p class="empty-message">
+                        هنوز تراکنشی ثبت نشده است.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- Footer -->
+            <footer>
+                <p>Expense Tracker © 2026</p>
+                <span>مدیریت هوشمند مالی</span>
+            </footer>
+
+        </main>
+
+    </div>
+
+</body>
+</html>
