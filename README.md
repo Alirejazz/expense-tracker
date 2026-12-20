@@ -57,3 +57,6 @@ static/
   script.js
   style.css
 ```
+## Screenshots
+
+![Dashboard](Screenshot 1405-09-29 at 21.59.08.png)
